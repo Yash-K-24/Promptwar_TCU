@@ -1,4 +1,4 @@
-import cors from 'cors';
+import cors, { type CorsOptionsDelegate } from 'cors';
 import type { NextFunction, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
@@ -21,19 +21,40 @@ export function configureSecurityMiddleware() {
     crossOriginEmbedderPolicy: false,
   });
 
-  const corsMiddleware = cors({
-    origin: (origin, callback) => {
-      // Allow same-origin / server-to-server / supertest (no Origin header) and configured client origin
-      if (!origin || origin === allowedOrigin) {
-        callback(null, true);
+  const corsOptionsDelegate: CorsOptionsDelegate<Request> = (req, callback) => {
+    const origin = req.header('origin');
+    const host = req.header('host');
+
+    if (!origin || origin === allowedOrigin) {
+      callback(null, {
+        origin: true,
+        methods: ['GET', 'POST'],
+        allowedHeaders: ['Content-Type'],
+        maxAge: 600,
+      });
+      return;
+    }
+
+    // Permit same-host browser POST requests on deployed domains (e.g. Vercel preview/prod URLs)
+    try {
+      const originHost = new URL(origin).host;
+      if (host && originHost === host) {
+        callback(null, {
+          origin: true,
+          methods: ['GET', 'POST'],
+          allowedHeaders: ['Content-Type'],
+          maxAge: 600,
+        });
         return;
       }
-      callback(new Error('CORS origin not permitted'));
-    },
-    methods: ['GET', 'POST'],
-    allowedHeaders: ['Content-Type'],
-    maxAge: 600,
-  });
+    } catch {
+      // Malformed origin falls through to reject
+    }
+
+    callback(new Error('CORS origin not permitted'), { origin: false });
+  };
+
+  const corsMiddleware = cors(corsOptionsDelegate);
 
   const generalApiLimiter = rateLimit({
     windowMs: 60 * 1000,

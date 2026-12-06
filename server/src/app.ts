@@ -11,6 +11,7 @@ export function createApp(service?: SupplyIntelligenceService) {
   const security = configureSecurityMiddleware();
 
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use(security.helmetMiddleware);
   app.use(security.corsMiddleware);
   app.use(express.json({ limit: '256kb' }));
