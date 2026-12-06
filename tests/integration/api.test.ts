@@ -22,7 +22,9 @@ describe('MediFlow AI REST API', () => {
 
     const filtered = await request(app).get('/api/dashboard?facilityId=fac-a&riskLevel=CRITICAL');
     expect(filtered.status).toBe(200);
-    expect(filtered.body.stockoutForecasts.every((f: { facilityId: string }) => f.facilityId === 'fac-a')).toBe(true);
+    expect(
+      filtered.body.stockoutForecasts.every((f: { facilityId: string }) => f.facilityId === 'fac-a')
+    ).toBe(true);
   });
 
   it('validates query parameters and returns 400 on malformed input', async () => {
@@ -45,9 +47,7 @@ describe('MediFlow AI REST API', () => {
   it('loads the Critical Supply Evaluation Scenario and exercises all endpoints', async () => {
     const { app } = createApp();
 
-    const loadRes = await request(app)
-      .post('/api/demo/load')
-      .send({ scenario: 'critical-supply' });
+    const loadRes = await request(app).post('/api/demo/load').send({ scenario: 'critical-supply' });
     expect(loadRes.status).toBe(200);
     expect(loadRes.body.scenarioName).toContain('Critical Supply');
 

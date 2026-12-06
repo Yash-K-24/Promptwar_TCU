@@ -1,8 +1,4 @@
-import type {
-  SimulationComparison,
-  SimulationInput,
-  SupplyChainDataset,
-} from '../types/domain.js';
+import type { SimulationComparison, SimulationInput, SupplyChainDataset } from '../types/domain.js';
 import { addDaysIso } from '../utils/dateUtils.js';
 import { roundTo } from '../utils/mathUtils.js';
 import { runIntelligencePipeline } from './pipelineEngine.js';
@@ -18,7 +14,8 @@ export const DISRUPTION_SCENARIOS: DisruptionPreset[] = [
   {
     id: 'demand-surge',
     name: '1. Regional Demand Surge (+40%)',
-    description: 'Simulates an acute outpatient surge increasing daily medicine consumption by 40% across facilities.',
+    description:
+      'Simulates an acute outpatient surge increasing daily medicine consumption by 40% across facilities.',
     input: {
       demandChangePercent: 40,
       supplierLeadTimeDeltaDays: 0,
@@ -30,7 +27,8 @@ export const DISRUPTION_SCENARIOS: DisruptionPreset[] = [
   {
     id: 'supplier-delay',
     name: '2. Primary Supplier Delay (+6 Days)',
-    description: 'Models regional transport bottleneck adding 6 days to all supplier replenishment lead times.',
+    description:
+      'Models regional transport bottleneck adding 6 days to all supplier replenishment lead times.',
     input: {
       demandChangePercent: 0,
       supplierLeadTimeDeltaDays: 6,
@@ -43,7 +41,8 @@ export const DISRUPTION_SCENARIOS: DisruptionPreset[] = [
   {
     id: 'facility-loss',
     name: '3. Facility Cold-Chain / Stock Loss (-50%)',
-    description: 'Simulates 50% inventory loss at Metro General Hospital due to local storage/cold-chain failure.',
+    description:
+      'Simulates 50% inventory loss at Metro General Hospital due to local storage/cold-chain failure.',
     input: {
       demandChangePercent: 0,
       supplierLeadTimeDeltaDays: 2,
@@ -56,7 +55,8 @@ export const DISRUPTION_SCENARIOS: DisruptionPreset[] = [
   {
     id: 'seasonal-spike',
     name: '4. Seasonal Epidemic Demand Spike (+75% + 3d Delay)',
-    description: 'Models monsoon/seasonal spike (+75% demand) combined with 3-day logistics slowdown.',
+    description:
+      'Models monsoon/seasonal spike (+75% demand) combined with 3-day logistics slowdown.',
     input: {
       demandChangePercent: 75,
       supplierLeadTimeDeltaDays: 3,
@@ -68,7 +68,8 @@ export const DISRUPTION_SCENARIOS: DisruptionPreset[] = [
   {
     id: 'multi-facility-shortage',
     name: '5. Multi-Facility Compounding Shortage',
-    description: 'Combines +35% demand, +5 days supplier delay, and 25% lower baseline stock across the network.',
+    description:
+      'Combines +35% demand, +5 days supplier delay, and 25% lower baseline stock across the network.',
     input: {
       demandChangePercent: 35,
       supplierLeadTimeDeltaDays: 5,
@@ -81,7 +82,8 @@ export const DISRUPTION_SCENARIOS: DisruptionPreset[] = [
   {
     id: 'expiry-wave',
     name: '6. Accelerated Expiry Wave (-45 Days Shelf Life)',
-    description: 'Simulates shelf-life compression (batches expiring 45 days sooner) triggering FEFO redistribution.',
+    description:
+      'Simulates shelf-life compression (batches expiring 45 days sooner) triggering FEFO redistribution.',
     input: {
       demandChangePercent: 0,
       supplierLeadTimeDeltaDays: 0,
@@ -132,16 +134,12 @@ export function applySimulationPerturbation(
   });
 
   const perturbedSuppliers = baseDataset.suppliers.map((s) => {
-    const affectsSupplier =
-      !input.medicineId || s.medicineIds.includes(input.medicineId);
+    const affectsSupplier = !input.medicineId || s.medicineIds.includes(input.medicineId);
     if (!affectsSupplier) return { ...s };
     const extraDisruption = input.supplyDisruptionActive ? 2 : 0;
     return {
       ...s,
-      leadTimeDays: Math.max(
-        1,
-        s.leadTimeDays + input.supplierLeadTimeDeltaDays + extraDisruption
-      ),
+      leadTimeDays: Math.max(1, s.leadTimeDays + input.supplierLeadTimeDeltaDays + extraDisruption),
       reliability: input.supplyDisruptionActive
         ? Math.max(0.5, roundTo(s.reliability - 0.1, 2))
         : s.reliability,
@@ -216,18 +214,14 @@ export function runWhatIfSimulation(
     },
     delta: {
       criticalRiskDelta:
-        afterPipeline.metrics.criticalStockoutRisks -
-        beforePipeline.metrics.criticalStockoutRisks,
+        afterPipeline.metrics.criticalStockoutRisks - beforePipeline.metrics.criticalStockoutRisks,
       highRiskDelta:
-        afterPipeline.metrics.highRiskMedicines -
-        beforePipeline.metrics.highRiskMedicines,
+        afterPipeline.metrics.highRiskMedicines - beforePipeline.metrics.highRiskMedicines,
       additionalTransfers:
-        afterPipeline.metrics.recommendedTransfers -
-        beforePipeline.metrics.recommendedTransfers,
+        afterPipeline.metrics.recommendedTransfers - beforePipeline.metrics.recommendedTransfers,
       additionalProcurementUnits: afterProcUnits - beforeProcUnits,
       wastageUnitsDelta:
-        afterPipeline.metrics.estimatedWastageUnits -
-        beforePipeline.metrics.estimatedWastageUnits,
+        afterPipeline.metrics.estimatedWastageUnits - beforePipeline.metrics.estimatedWastageUnits,
       riskScoreChangePercent,
     },
   };

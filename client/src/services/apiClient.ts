@@ -83,11 +83,19 @@ export const apiClient = {
     return requestJson<InventoryResponse>(`/api/inventory${toQueryString(query)}`);
   },
 
-  getStockouts(): Promise<{ items: StockoutForecast[]; scenarioName: string; referenceDate: string }> {
+  getStockouts(): Promise<{
+    items: StockoutForecast[];
+    scenarioName: string;
+    referenceDate: string;
+  }> {
     return requestJson('/api/forecast/stockouts');
   },
 
-  getExpiryRisks(): Promise<{ items: ExpiryRiskItem[]; scenarioName: string; referenceDate: string }> {
+  getExpiryRisks(): Promise<{
+    items: ExpiryRiskItem[];
+    scenarioName: string;
+    referenceDate: string;
+  }> {
     return requestJson('/api/expiry/risks');
   },
 

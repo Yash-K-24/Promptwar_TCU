@@ -182,7 +182,9 @@ describe('Stockout & Anomaly Engines', () => {
       expiryDate: '2027-06-01',
       receivedDate: '2026-10-01',
     });
-    dsRising.consumption.push(...makeDailyConsumption('fac-a', 'med-amox', dsRising.referenceDate, rising));
+    dsRising.consumption.push(
+      ...makeDailyConsumption('fac-a', 'med-amox', dsRising.referenceDate, rising)
+    );
     const [fRise] = runStockoutEngine(dsRising);
     expect(fRise!.demandTrend).toBe('increasing');
 
@@ -222,7 +224,9 @@ describe('Stockout & Anomaly Engines', () => {
       expiryDate: '2027-06-01',
       receivedDate: '2026-12-01',
     });
-    ds.consumption.push(...makeDailyConsumption('fac-a', 'med-amox', ds.referenceDate, [5, 6, 5, 6]));
+    ds.consumption.push(
+      ...makeDailyConsumption('fac-a', 'med-amox', ds.referenceDate, [5, 6, 5, 6])
+    );
 
     const [forecast] = runStockoutEngine(ds);
     expect(forecast!.confidence.level).toBe('LOW');

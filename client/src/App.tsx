@@ -24,7 +24,9 @@ export function App() {
       setRefreshSignal((s) => s + 1);
     } catch (err) {
       setScenarioStatusMessage(
-        err instanceof Error ? `Failed to load scenario: ${err.message}` : 'Failed to load scenario.'
+        err instanceof Error
+          ? `Failed to load scenario: ${err.message}`
+          : 'Failed to load scenario.'
       );
     } finally {
       setIsScenarioLoading(false);

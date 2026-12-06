@@ -15,13 +15,7 @@ const TONE_BORDER: Record<NonNullable<MetricCardProps['tone']>, string> = {
   positive: 'border-teal-200 bg-teal-50/40',
 };
 
-export function MetricCard({
-  label,
-  value,
-  subtext,
-  tone = 'default',
-  icon,
-}: MetricCardProps) {
+export function MetricCard({ label, value, subtext, tone = 'default', icon }: MetricCardProps) {
   return (
     <div className={`rounded-xl border p-4 shadow-xs ${TONE_BORDER[tone]}`}>
       <div className="flex items-start justify-between gap-2">

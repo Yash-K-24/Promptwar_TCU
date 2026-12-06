@@ -27,16 +27,17 @@ export const InventoryQuerySchema = z.object({
   medicineId: IdSchema.optional(),
   riskLevel: RiskLevelSchema.optional(),
   expiryStatus: z
-    .enum([
-      'EXPIRED',
-      'CRITICAL_EXPIRY',
-      'HIGH_EXPIRY_RISK',
-      'MODERATE_EXPIRY_RISK',
-      'SAFE',
-    ])
+    .enum(['EXPIRED', 'CRITICAL_EXPIRY', 'HIGH_EXPIRY_RISK', 'MODERATE_EXPIRY_RISK', 'SAFE'])
     .optional(),
   sortBy: z
-    .enum(['medicineName', 'facilityName', 'quantity', 'daysToExpiry', 'daysToStockout', 'riskScore'])
+    .enum([
+      'medicineName',
+      'facilityName',
+      'quantity',
+      'daysToExpiry',
+      'daysToStockout',
+      'riskScore',
+    ])
     .optional(),
   sortOrder: z.enum(['asc', 'desc']).optional(),
   page: z.coerce.number().int().min(1).max(1000).optional(),

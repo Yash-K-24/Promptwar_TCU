@@ -37,7 +37,11 @@ export function DemandTrendChart({ data }: { data: DemandTrendPoint[] }) {
           No consumption records match the selected date range.
         </p>
       ) : (
-        <div className="mt-3 h-60 w-full" role="img" aria-label="30-day network medicine consumption trend chart">
+        <div
+          className="mt-3 h-60 w-full"
+          role="img"
+          aria-label="30-day network medicine consumption trend chart"
+        >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -93,7 +97,11 @@ export function RiskDistributionChart({ metrics }: { metrics: DashboardMetrics }
         Facility-medicine pairs segmented by deterministic 0–100 risk score
       </p>
 
-      <div className="mt-3 h-60 w-full" role="img" aria-label="Bar chart of medicine risk level distribution">
+      <div
+        className="mt-3 h-60 w-full"
+        role="img"
+        aria-label="Bar chart of medicine risk level distribution"
+      >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />

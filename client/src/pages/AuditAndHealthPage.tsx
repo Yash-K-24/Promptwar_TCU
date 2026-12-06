@@ -36,9 +36,7 @@ export function AuditAndHealthPage({ refreshSignal }: { refreshSignal: number })
   if (loading && !health) return <LoadingState />;
   if (error) return <ErrorState message={error} onRetry={loadData} />;
 
-  const filteredAudits = typeFilter
-    ? audits.filter((a) => a.decisionType === typeFilter)
-    : audits;
+  const filteredAudits = typeFilter ? audits.filter((a) => a.decisionType === typeFilter) : audits;
 
   return (
     <div className="space-y-6">
@@ -47,7 +45,8 @@ export function AuditAndHealthPage({ refreshSignal }: { refreshSignal: number })
           AI Decision Audit Trail & System Health
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Verifiable decision provenance, deterministic evidence logs, and live platform diagnostics.
+          Verifiable decision provenance, deterministic evidence logs, and live platform
+          diagnostics.
         </p>
       </div>
 
@@ -110,8 +109,8 @@ export function AuditAndHealthPage({ refreshSignal }: { refreshSignal: number })
 
           <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-600">
             <ShieldCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            Active Dataset: <span className="font-semibold">{health.scenarioLoaded}</span> ·
-            Zero patient identifiers (PHI) stored.
+            Active Dataset: <span className="font-semibold">{health.scenarioLoaded}</span> · Zero
+            patient identifiers (PHI) stored.
           </p>
         </section>
       ) : null}
@@ -171,7 +170,10 @@ export function AuditAndHealthPage({ refreshSignal }: { refreshSignal: number })
                       {record.medicineName} · {record.facilityName}
                     </span>
                   </div>
-                  <RiskBadge level={record.calculatedRisk} suffix={`Score ${record.riskScore}/100`} />
+                  <RiskBadge
+                    level={record.calculatedRisk}
+                    suffix={`Score ${record.riskScore}/100`}
+                  />
                 </div>
 
                 <p className="mt-2 text-sm font-semibold text-slate-900">{record.recommendation}</p>

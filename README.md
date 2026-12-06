@@ -2,7 +2,7 @@
 
 **Predict shortages. Prevent wastage. Optimize every medicine.**
 
-Built for **PromptWars x Technical Community University (TCU)** — *The Last-Mile Healthcare Crisis: Preventing Essential Medicine Stockouts Before They Happen*.
+Built for **PromptWars x Technical Community University (TCU)** — _The Last-Mile Healthcare Crisis: Preventing Essential Medicine Stockouts Before They Happen_.
 
 > [!IMPORTANT]
 > **Simulation & Clinical Advisory Notice:** All facility names, inventory batches, consumption records, supplier lead times, and unit cost figures (`₹`) in MediFlow AI are **simulated for hackathon evaluation**. No real patient data or personally identifiable health information (PHI) is stored or processed. MediFlow AI is an advisory decision-support prototype; it is **not clinically validated** and does **not** replace licensed pharmacists, clinicians, or supply-chain officers.
@@ -117,6 +117,7 @@ All quantitative predictions and recommendations are deterministic and reproduci
 ## 10. Redistribution Algorithm
 
 `redistributionEngine.ts` pools transferable surplus strictly above `max(safetyStock, 3 * dailyDemand) + leadTimeCushion` and evaluates feasible `(source, destination)` corridors:
+
 - **Hard Constraints:** Never transfer expired batches; never transfer batches expiring before `transportDays + 2`; never violate source safety stock; reject corridors slower than `supplierLeadTimeDays` or slower than imminent `daysToStockout` (when stock > 0).
 - **Scoring (0–100):** Combines destination urgency (30), shortage coverage ratio (20), source surplus margin (20), transit speed advantage vs supplier lead time (15), and FEFO expiry-rescue bonus (15).
 - **Greedy Multi-Facility Allocation:** Allocates highest-scoring transfers iteratively and deducts from source pools to prevent double-counting surplus.
@@ -124,10 +125,12 @@ All quantitative predictions and recommendations are deterministic and reproduci
 ## 11. Procurement Logic
 
 `procurementEngine.ts` accounts for existing stock, incoming shipments, and recommended inbound transfers:
+
 ```
 Target Stock = Forecast Daily Demand * (Lead Time + 14-day Review Cycle) + Safety Stock
 Recommended Order = max(0, ceil(Target Stock - Current Stock - Incoming - Inbound Transfers))
 ```
+
 When post-transfer stock coverage is shorter than `supplierLeadTimeDays`, `replenishmentGapDetected` is flagged and timing escalates to `IMMEDIATE_EMERGENCY` or `ORDER_NOW`.
 
 ## 12. AI Architecture
@@ -137,7 +140,8 @@ When post-transfer stock coverage is shorter than `supplierLeadTimeDays`, `reple
 ## 13. Fallback AI
 
 If `GEMINI_API_KEY` is absent, times out, returns an error, or fails schema validation, `fallbackExplainer.ts` deterministically builds a clear natural-language explanation from `verifiedFacts` and marks the response with:
-> *"AI explanation unavailable — using verified rule-based explanation."*
+
+> _"AI explanation unavailable — using verified rule-based explanation."_
 
 ## 14. Security
 
@@ -149,6 +153,7 @@ If `GEMINI_API_KEY` is absent, times out, returns an error, or fails schema vali
 ## 15. Accessibility
 
 Designed against WCAG 2.2 AA principles:
+
 - Skip-to-main-content link, semantic landmarks (`header`, `nav`, `main`, `aside`), and `aria-current="page"`.
 - Keyboard-accessible modals (`Escape` to close, `aria-modal="true"`), labeled form inputs, and keyboard-selectable facility nodes on the Network Map.
 - Status never communicated by color alone (badges pair icons + explicit text, e.g., `CRITICAL — 4d (86/100)`).
@@ -157,11 +162,14 @@ Designed against WCAG 2.2 AA principles:
 ## 16. Testing
 
 Run the full test suite and coverage report:
+
 ```bash
 npm test
 npm run test:coverage
 ```
+
 Measured results after final edits:
+
 - **4 test files, 26/26 tests passing** (`validators.test.ts`, `engines.test.ts`, `api.test.ts`, `ui.test.tsx`).
 - **Core intelligence coverage (`vitest --coverage`):** `98.48%` statements / lines, `100%` functions, `75%` branches across configured engines, validators, and fallback explainer (`98.44%` lines across `server/src/engines/`, `100%` across `server/src/validators/`).
 
@@ -174,6 +182,7 @@ Measured results after final edits:
 ## 18. Demo Scenario
 
 Two one-click scenarios are available in the top header:
+
 1. **Load Demo Scenario:** 6 facilities, 22 medicines, 54 inventory batches, 90 days of seeded consumption history, 4 suppliers, active shortages, near-expiry batches, expired-stock edge case, zero-consumption edge case, and a 4x consumption spike anomaly.
 2. **Run Critical Supply Scenario:** Demonstrates Facility A (`Metro General Hospital`) facing a 4-day stockout on `Amoxicillin 500mg` against an 8-day supplier lead time, Facility B (`Central Medical Depot`) holding safe surplus, Facility C (`South Maternal Care Hospital`) holding near-expiry surplus (12 days to expiry), triggering FEFO redistribution, procurement planning, expected impact, and audit trail logging simultaneously.
 
@@ -195,6 +204,7 @@ npm start
 ```
 
 Quality verification commands:
+
 ```bash
 npm run lint
 npm run typecheck
@@ -207,6 +217,7 @@ npm run build
 ## 20. Environment Variables
 
 See `.env.example`:
+
 - `PORT` (default `4000`)
 - `NODE_ENV` (`development` | `production`)
 - `CLIENT_ORIGIN` (default `http://localhost:5173`)
@@ -216,23 +227,23 @@ See `.env.example`:
 
 ## 21. API Overview
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/dashboard` | Filtered executive metrics, alerts, trends, and recommendations |
-| `GET` | `/api/facilities` | Facility directory |
-| `GET` | `/api/medicines` | Essential medicine catalog |
-| `GET` | `/api/inventory` | Searchable, filterable, sortable, paginated batch inventory |
-| `GET` | `/api/forecast/stockouts` | Deterministic stockout, anomaly, confidence & risk forecasts |
-| `GET` | `/api/expiry/risks` | Batch-level FEFO expiry & wastage risk analysis |
-| `GET` | `/api/redistribution/recommendations` | Optimized inter-facility FEFO transfer recommendations |
-| `GET` | `/api/procurement/recommendations` | Net procurement plans & replenishment gap alerts |
-| `GET` | `/api/network` | Facility/supplier nodes and transfer/supply edges |
-| `GET` | `/api/simulation/presets` | 6 predefined supply disruption scenarios |
-| `POST` | `/api/simulation/run` | What-if simulation returning Before vs After comparison |
-| `POST` | `/api/demo/load` | Load `default` or `critical-supply` scenario |
-| `POST` | `/api/ai/explain` | Grounded Gemini explanation with deterministic fallback |
-| `GET` | `/api/audit` | Decision audit trail with verified evidence |
-| `GET` | `/api/health` | API, engine, cache, and AI availability status |
+| Method | Endpoint                              | Purpose                                                         |
+| ------ | ------------------------------------- | --------------------------------------------------------------- |
+| `GET`  | `/api/dashboard`                      | Filtered executive metrics, alerts, trends, and recommendations |
+| `GET`  | `/api/facilities`                     | Facility directory                                              |
+| `GET`  | `/api/medicines`                      | Essential medicine catalog                                      |
+| `GET`  | `/api/inventory`                      | Searchable, filterable, sortable, paginated batch inventory     |
+| `GET`  | `/api/forecast/stockouts`             | Deterministic stockout, anomaly, confidence & risk forecasts    |
+| `GET`  | `/api/expiry/risks`                   | Batch-level FEFO expiry & wastage risk analysis                 |
+| `GET`  | `/api/redistribution/recommendations` | Optimized inter-facility FEFO transfer recommendations          |
+| `GET`  | `/api/procurement/recommendations`    | Net procurement plans & replenishment gap alerts                |
+| `GET`  | `/api/network`                        | Facility/supplier nodes and transfer/supply edges               |
+| `GET`  | `/api/simulation/presets`             | 6 predefined supply disruption scenarios                        |
+| `POST` | `/api/simulation/run`                 | What-if simulation returning Before vs After comparison         |
+| `POST` | `/api/demo/load`                      | Load `default` or `critical-supply` scenario                    |
+| `POST` | `/api/ai/explain`                     | Grounded Gemini explanation with deterministic fallback         |
+| `GET`  | `/api/audit`                          | Decision audit trail with verified evidence                     |
+| `GET`  | `/api/health`                         | API, engine, cache, and AI availability status                  |
 
 ## 22. Limitations
 

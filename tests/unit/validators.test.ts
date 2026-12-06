@@ -32,13 +32,9 @@ describe('Zod Request & Domain Validators', () => {
   });
 
   it('rejects invalid IDs, malformed dates, negative quantities, and out-of-range simulation inputs', () => {
-    expect(
-      DashboardQuerySchema.safeParse({ facilityId: 'fac a; DROP TABLE' }).success
-    ).toBe(false);
+    expect(DashboardQuerySchema.safeParse({ facilityId: 'fac a; DROP TABLE' }).success).toBe(false);
 
-    expect(
-      DashboardQuerySchema.safeParse({ startDate: '12/06/2026' }).success
-    ).toBe(false);
+    expect(DashboardQuerySchema.safeParse({ startDate: '12/06/2026' }).success).toBe(false);
 
     expect(
       PositiveBatchInputSchema.safeParse({

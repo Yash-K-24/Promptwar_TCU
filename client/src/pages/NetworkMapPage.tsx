@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Building2, Truck } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateView';
-import { RiskBadge } from '../components/StatusBadge';
+import { FacilityInspectorPanel } from '../components/network/FacilityInspectorPanel';
 import { apiClient } from '../services/apiClient';
 import type { NetworkFacilityNode, NetworkResponse } from '../types/api';
-import { formatDaysRemaining } from '../utils/formatters';
 
 function projectCoords(
   lat: number,
@@ -93,7 +91,8 @@ export function NetworkMapPage({ refreshSignal }: { refreshSignal: number }) {
           Interactive Supply Network Map
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Facilities, suppliers, active routes, and recommended FEFO redistribution corridors. Select any facility node or list button to inspect live health.
+          Facilities, suppliers, active routes, and recommended FEFO redistribution corridors.
+          Select any facility node or list button to inspect live health.
         </p>
       </div>
 
@@ -103,19 +102,31 @@ export function NetworkMapPage({ refreshSignal }: { refreshSignal: number }) {
         className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold"
       >
         <span className="inline-flex items-center gap-1.5 text-red-900">
-          <span className="h-3 w-3 rounded-full border-2 border-red-700 bg-red-100" aria-hidden="true" />
+          <span
+            className="h-3 w-3 rounded-full border-2 border-red-700 bg-red-100"
+            aria-hidden="true"
+          />
           Critical Facility
         </span>
         <span className="inline-flex items-center gap-1.5 text-orange-900">
-          <span className="h-3 w-3 rounded-full border-2 border-orange-700 bg-orange-100" aria-hidden="true" />
+          <span
+            className="h-3 w-3 rounded-full border-2 border-orange-700 bg-orange-100"
+            aria-hidden="true"
+          />
           High-Risk Facility
         </span>
         <span className="inline-flex items-center gap-1.5 text-cyan-900">
-          <span className="h-3 w-3 rounded-full border-2 border-cyan-700 bg-cyan-100" aria-hidden="true" />
+          <span
+            className="h-3 w-3 rounded-full border-2 border-cyan-700 bg-cyan-100"
+            aria-hidden="true"
+          />
           Surplus Source Facility
         </span>
         <span className="inline-flex items-center gap-1.5 text-emerald-900">
-          <span className="h-3 w-3 rounded-full border-2 border-emerald-700 bg-emerald-100" aria-hidden="true" />
+          <span
+            className="h-3 w-3 rounded-full border-2 border-emerald-700 bg-emerald-100"
+            aria-hidden="true"
+          />
           Healthy Facility
         </span>
         <span className="inline-flex items-center gap-1.5 text-slate-700">
@@ -200,13 +211,7 @@ export function NetworkMapPage({ refreshSignal }: { refreshSignal: number }) {
                       stroke="#475569"
                       strokeWidth={2}
                     />
-                    <text
-                      y={-20}
-                      textAnchor="middle"
-                      fontSize="10"
-                      fontWeight="600"
-                      fill="#334155"
-                    >
+                    <text y={-20} textAnchor="middle" fontSize="10" fontWeight="600" fill="#334155">
                       {sup.name.split(' ')[0]} ({sup.leadTimeDays}d)
                     </text>
                   </g>
@@ -232,13 +237,7 @@ export function NetworkMapPage({ refreshSignal }: { refreshSignal: number }) {
                       stroke={meta.stroke}
                       strokeWidth={isSelected ? 4 : 2.5}
                     />
-                    <text
-                      y={4}
-                      textAnchor="middle"
-                      fontSize="10"
-                      fontWeight="700"
-                      fill="#0f172a"
-                    >
+                    <text y={4} textAnchor="middle" fontSize="10" fontWeight="700" fill="#0f172a">
                       {fac.healthScore}
                     </text>
                     <text
@@ -287,7 +286,9 @@ export function NetworkMapPage({ refreshSignal }: { refreshSignal: number }) {
                   >
                     <p className="font-bold text-slate-900">{fac.name}</p>
                     <p className="mt-1 text-slate-600">
-                      Status: <span className="font-semibold">{fac.healthStatus.replaceAll('_', ' ')}</span> · Health {fac.healthScore}/100
+                      Status:{' '}
+                      <span className="font-semibold">{fac.healthStatus.replaceAll('_', ' ')}</span>{' '}
+                      · Health {fac.healthScore}/100
                     </p>
                   </button>
                 );
@@ -296,117 +297,7 @@ export function NetworkMapPage({ refreshSignal }: { refreshSignal: number }) {
           </div>
         </div>
 
-        {/* Facility Inspector Panel */}
-        <aside
-          aria-label="Selected Facility Details"
-          className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
-        >
-          <div className="flex items-start gap-2.5 border-b border-slate-200 pb-3">
-            <Building2 className="mt-0.5 h-5 w-5 text-teal-800" aria-hidden="true" />
-            <div>
-              <h2 className="text-base font-bold text-slate-900">{selectedFacility.name}</h2>
-              <p className="text-xs text-slate-600">
-                {selectedFacility.location} · Score {selectedFacility.healthScore}/100 (
-                {selectedFacility.healthStatus.replaceAll('_', ' ')})
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 space-y-4 text-xs">
-            <div>
-              <h3 className="font-bold uppercase tracking-wide text-slate-700">
-                Critical & High-Risk Medicines ({selectedFacility.criticalMedicines.length})
-              </h3>
-              {selectedFacility.criticalMedicines.length === 0 ? (
-                <p className="mt-1 text-slate-600">No critical or high-risk shortages here.</p>
-              ) : (
-                <ul className="mt-2 space-y-1.5">
-                  {selectedFacility.criticalMedicines.map((cm) => (
-                    <li
-                      key={cm.medicineId}
-                      className="flex items-center justify-between gap-2 rounded-md border border-slate-200 p-2"
-                    >
-                      <span className="font-semibold text-slate-900">{cm.medicineName}</span>
-                      <RiskBadge
-                        level={cm.riskCategory}
-                        suffix={formatDaysRemaining(cm.daysToStockout)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div>
-              <h3 className="font-bold uppercase tracking-wide text-slate-700">
-                Expiry Risks ({selectedFacility.expiryRisks.length})
-              </h3>
-              {selectedFacility.expiryRisks.length === 0 ? (
-                <p className="mt-1 text-slate-600">No near-expiry wastage risks at this facility.</p>
-              ) : (
-                <ul className="mt-2 space-y-1">
-                  {selectedFacility.expiryRisks.map((er) => (
-                    <li key={er.batchId} className="rounded-md border border-amber-200 bg-amber-50/60 p-2">
-                      <span className="font-semibold text-slate-900">
-                        {er.medicineName} ({er.batchNumber})
-                      </span>
-                      <p className="text-slate-700">
-                        {er.potentialWastageQuantity} {er.unit} at risk ({er.daysToExpiry}d left)
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div>
-              <h3 className="flex items-center gap-1 font-bold uppercase tracking-wide text-slate-700">
-                <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-                Transfer Corridors ({selectedFacility.pendingTransfers.length})
-              </h3>
-              {selectedFacility.pendingTransfers.length === 0 ? (
-                <p className="mt-1 text-slate-600">No pending recommended transfers.</p>
-              ) : (
-                <ul className="mt-2 space-y-1.5">
-                  {selectedFacility.pendingTransfers.map((trf) => (
-                    <li key={trf.id} className="rounded-md border border-teal-200 bg-teal-50/50 p-2">
-                      <p className="font-semibold text-slate-900">
-                        {trf.medicineName}: {trf.recommendedQuantity} {trf.unit}
-                      </p>
-                      <p className="text-slate-700">
-                        {trf.sourceFacilityId === selectedFacility.id
-                          ? `Outbound to ${trf.destinationFacilityName}`
-                          : `Inbound from ${trf.sourceFacilityName}`}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div>
-              <h3 className="font-bold uppercase tracking-wide text-slate-700">
-                Procurement Actions ({selectedFacility.procurementRecommendations.length})
-              </h3>
-              {selectedFacility.procurementRecommendations.length === 0 ? (
-                <p className="mt-1 text-slate-600">No procurement orders pending.</p>
-              ) : (
-                <ul className="mt-2 space-y-1">
-                  {selectedFacility.procurementRecommendations.map((p) => (
-                    <li key={p.id} className="rounded-md border border-slate-200 p-2">
-                      <span className="font-semibold text-slate-900">
-                        {p.medicineName}: Order {p.recommendedQuantity} {p.unit}
-                      </span>
-                      <p className="text-slate-600">
-                        {p.suggestedOrderTiming.replaceAll('_', ' ')} · {p.supplierName}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </aside>
+        <FacilityInspectorPanel facility={selectedFacility} />
       </div>
     </div>
   );

@@ -97,7 +97,8 @@ export function AppLayout({
         <div className="border-t border-slate-100 bg-slate-50 px-4 py-1.5 text-xs text-slate-700 sm:px-6">
           <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
             <p role="status" aria-live="polite">
-              {scenarioStatusMessage || 'Simulated healthcare supply network loaded (no PHI stored).'}
+              {scenarioStatusMessage ||
+                'Simulated healthcare supply network loaded (no PHI stored).'}
             </p>
             <p className="hidden text-slate-500 sm:block">
               Advisory decision intelligence — simulated hackathon dataset

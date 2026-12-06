@@ -58,7 +58,8 @@ export function LogisticsPage({ refreshSignal }: { refreshSignal: number }) {
           Redistribution, Procurement & FEFO Expiry Intelligence
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Deterministic multi-facility surplus allocation, safety-stock protection, and replenishment planning.
+          Deterministic multi-facility surplus allocation, safety-stock protection, and
+          replenishment planning.
         </p>
       </div>
 
@@ -73,7 +74,8 @@ export function LogisticsPage({ refreshSignal }: { refreshSignal: number }) {
               Optimized Inter-Facility Redistribution ({transfers.length})
             </h2>
             <p className="text-xs text-slate-600">
-              Ranked by destination urgency, FEFO expiry rescue, transit speed, and safety-stock margin
+              Ranked by destination urgency, FEFO expiry rescue, transit speed, and safety-stock
+              margin
             </p>
           </div>
         </div>
@@ -99,13 +101,20 @@ export function LogisticsPage({ refreshSignal }: { refreshSignal: number }) {
                         {trf.medicineName} — Transfer {trf.recommendedQuantity} {trf.unit}
                       </h3>
                       <RiskBadge level={trf.priority} suffix={`Match Score ${trf.score}/100`} />
+                      {trf.expectedImpact.unitsSavedFromExpiry > 0 ? (
+                        <span className="rounded-full border border-teal-300 bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-900">
+                          Expiry + Stockout Synergy ({trf.expectedImpact.unitsSavedFromExpiry}{' '}
+                          {trf.unit} rescued)
+                        </span>
+                      ) : null}
                     </div>
                     <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-slate-700">
                       <span className="font-semibold">{trf.sourceFacilityName}</span>
                       <ArrowRight className="h-4 w-4 text-teal-700" aria-hidden="true" />
                       <span className="font-semibold">{trf.destinationFacilityName}</span>
                       <span className="text-xs text-slate-600">
-                        ({trf.transportDays}d transit vs {trf.destinationSupplierLeadTimeDays}d supplier lead time)
+                        ({trf.transportDays}d transit vs {trf.destinationSupplierLeadTimeDays}d
+                        supplier lead time)
                       </span>
                     </p>
                   </div>
@@ -152,7 +161,8 @@ export function LogisticsPage({ refreshSignal }: { refreshSignal: number }) {
                     <p className="font-semibold text-teal-950">Expected Impact</p>
                     <p className="mt-1 text-teal-900">{trf.expectedImpact.summary}</p>
                     <p className="mt-1 font-semibold text-teal-950">
-                      Emergency Spend Avoided: {formatInr(trf.expectedImpact.emergencyProcurementAvoidedInr)}
+                      Emergency Spend Avoided:{' '}
+                      {formatInr(trf.expectedImpact.emergencyProcurementAvoidedInr)}
                     </p>
                   </div>
                 </div>
@@ -207,7 +217,8 @@ export function LogisticsPage({ refreshSignal }: { refreshSignal: number }) {
                       <p className="text-xs text-slate-600">{p.facilityName}</p>
                       {p.replenishmentGapDetected ? (
                         <p className="mt-1 text-xs font-semibold text-red-800">
-                          Replenishment Gap ({formatDaysRemaining(p.coverageDays)} vs {p.leadTimeDays}d lead)
+                          Replenishment Gap ({formatDaysRemaining(p.coverageDays)} vs{' '}
+                          {p.leadTimeDays}d lead)
                         </p>
                       ) : null}
                     </td>
@@ -303,7 +314,8 @@ export function LogisticsPage({ refreshSignal }: { refreshSignal: number }) {
                     <td className="px-3 py-2.5 text-xs">
                       <p>Consumed: {item.expectedConsumptionBeforeExpiry}</p>
                       <p className="font-bold text-red-800">
-                        Waste risk: {item.potentialWastageQuantity} ({formatInr(item.potentialWastageValueInr)})
+                        Waste risk: {item.potentialWastageQuantity} (
+                        {formatInr(item.potentialWastageValueInr)})
                       </p>
                     </td>
                     <td className="px-3 py-2.5">

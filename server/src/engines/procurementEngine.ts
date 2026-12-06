@@ -72,7 +72,10 @@ export function runProcurementEngine(
 
     const effectiveCoverageAfterTransfer =
       forecast.forecastDailyDemand > 0
-        ? roundTo((forecast.currentStock + inboundTransferQuantity) / forecast.forecastDailyDemand, 1)
+        ? roundTo(
+            (forecast.currentStock + inboundTransferQuantity) / forecast.forecastDailyDemand,
+            1
+          )
         : null;
 
     const replenishmentGapDetected =

@@ -5,17 +5,9 @@ export type RiskLevel = 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL';
 export type DemandTrend = 'increasing' | 'decreasing' | 'stable';
 export type ConfidenceLevel = 'HIGH' | 'MEDIUM' | 'LOW';
 export type ExpiryStatus =
-  | 'EXPIRED'
-  | 'CRITICAL_EXPIRY'
-  | 'HIGH_EXPIRY_RISK'
-  | 'MODERATE_EXPIRY_RISK'
-  | 'SAFE';
+  'EXPIRED' | 'CRITICAL_EXPIRY' | 'HIGH_EXPIRY_RISK' | 'MODERATE_EXPIRY_RISK' | 'SAFE';
 
-export type ProcurementTiming =
-  | 'IMMEDIATE_EMERGENCY'
-  | 'ORDER_NOW'
-  | 'SCHEDULED'
-  | 'NO_ACTION';
+export type ProcurementTiming = 'IMMEDIATE_EMERGENCY' | 'ORDER_NOW' | 'SCHEDULED' | 'NO_ACTION';
 
 export interface Facility {
   id: string;

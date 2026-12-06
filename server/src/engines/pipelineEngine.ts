@@ -124,10 +124,7 @@ function computeDashboardMetrics(
       e.expiryStatus === 'MODERATE_EXPIRY_RISK'
   ).length;
 
-  const estimatedWastageUnits = expiryRisks.reduce(
-    (sum, e) => sum + e.potentialWastageQuantity,
-    0
-  );
+  const estimatedWastageUnits = expiryRisks.reduce((sum, e) => sum + e.potentialWastageQuantity, 0);
   const estimatedWastageRiskInr = expiryRisks.reduce(
     (sum, e) => sum + e.potentialWastageValueInr,
     0
@@ -136,7 +133,11 @@ function computeDashboardMetrics(
   // Impact metrics calculated strictly from recommendations
   const protectedPairs = new Set<string>();
   for (const r of redistributions) {
-    if (r.expectedImpact.riskScoreReduction >= 10 || r.priority === 'CRITICAL' || r.priority === 'HIGH') {
+    if (
+      r.expectedImpact.riskScoreReduction >= 10 ||
+      r.priority === 'CRITICAL' ||
+      r.priority === 'HIGH'
+    ) {
       protectedPairs.add(`${r.destinationFacilityId}::${r.medicineId}`);
     }
   }

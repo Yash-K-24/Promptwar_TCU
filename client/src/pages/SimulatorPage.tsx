@@ -5,14 +5,9 @@ import { MetricCard } from '../components/MetricCard';
 import { ErrorState, LoadingState } from '../components/StateView';
 import { RiskBadge } from '../components/StatusBadge';
 import { useAiExplanation } from '../hooks/useAiExplanation';
+import { useSupplyMetadata } from '../hooks/useSupplyMetadata';
 import { apiClient } from '../services/apiClient';
-import type {
-  DisruptionPreset,
-  Facility,
-  Medicine,
-  SimulationComparison,
-  SimulationInput,
-} from '../types/api';
+import type { DisruptionPreset, SimulationComparison, SimulationInput } from '../types/api';
 import { formatDaysRemaining } from '../utils/formatters';
 
 const DEFAULT_SIM_INPUT: SimulationInput = {
@@ -26,13 +21,12 @@ const DEFAULT_SIM_INPUT: SimulationInput = {
 export function SimulatorPage({ refreshSignal }: { refreshSignal: number }) {
   const [input, setInput] = useState<SimulationInput>(DEFAULT_SIM_INPUT);
   const [presets, setPresets] = useState<DisruptionPreset[]>([]);
-  const [facilities, setFacilities] = useState<Facility[]>([]);
-  const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [result, setResult] = useState<SimulationComparison | null>(null);
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const { facilities, medicines } = useSupplyMetadata(refreshSignal);
   const ai = useAiExplanation();
 
   const executeSimulation = useCallback(async (simInput: SimulationInput) => {
@@ -50,16 +44,9 @@ export function SimulatorPage({ refreshSignal }: { refreshSignal: number }) {
   }, []);
 
   useEffect(() => {
-    void Promise.all([
-      apiClient.getSimulationPresets(),
-      apiClient.getFacilities(),
-      apiClient.getMedicines(),
-    ])
-      .then(([p, f, m]) => {
-        setPresets(p.items);
-        setFacilities(f.items);
-        setMedicines(m.items);
-      })
+    void apiClient
+      .getSimulationPresets()
+      .then((p) => setPresets(p.items))
       .catch(() => {
         // Handled by executeSimulation error if unreachable
       });
@@ -86,7 +73,8 @@ export function SimulatorPage({ refreshSignal }: { refreshSignal: number }) {
           What-If Supply Chain Simulator & Disruption Scenarios
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Stress-test demand surges, supplier delays, inventory losses, and expiry waves using the exact same core intelligence engines.
+          Stress-test demand surges, supplier delays, inventory losses, and expiry waves using the
+          exact same core intelligence engines.
         </p>
       </div>
 
@@ -205,7 +193,10 @@ export function SimulatorPage({ refreshSignal }: { refreshSignal: number }) {
           </div>
 
           <div>
-            <label htmlFor="sim-expiry-accel" className="block text-xs font-semibold text-slate-700">
+            <label
+              htmlFor="sim-expiry-accel"
+              className="block text-xs font-semibold text-slate-700"
+            >
               Expiry Acceleration (-{input.expiryAccelerationDays} days shelf life)
             </label>
             <input
@@ -442,8 +433,8 @@ export function SimulatorPage({ refreshSignal }: { refreshSignal: number }) {
                         <td className="px-3 py-3 text-xs text-slate-800">
                           {matchingTransfer ? (
                             <p className="font-semibold text-teal-900">
-                              Transfer {matchingTransfer.recommendedQuantity} {matchingTransfer.unit}{' '}
-                              from {matchingTransfer.sourceFacilityName}
+                              Transfer {matchingTransfer.recommendedQuantity}{' '}
+                              {matchingTransfer.unit} from {matchingTransfer.sourceFacilityName}
                             </p>
                           ) : null}
                           {matchingProc ? (

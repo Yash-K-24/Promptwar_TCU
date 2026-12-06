@@ -312,14 +312,7 @@ export const DEMO_SUPPLIERS: Supplier[] = [
   {
     id: 'sup-apex',
     name: 'Apex BioPharma Distributors',
-    medicineIds: [
-      'med-amox',
-      'med-ceft',
-      'med-azith',
-      'med-dox',
-      'med-par',
-      'med-ome',
-    ],
+    medicineIds: ['med-amox', 'med-ceft', 'med-azith', 'med-dox', 'med-par', 'med-ome'],
     leadTimeDays: 8,
     reliability: 0.94,
     location: 'Bhiwandi Pharma Hub',
@@ -335,15 +328,7 @@ export const DEMO_SUPPLIERS: Supplier[] = [
   {
     id: 'sup-medline',
     name: 'MedLine Essential Care',
-    medicineIds: [
-      'med-ors',
-      'med-met',
-      'med-aml',
-      'med-sal',
-      'med-ator',
-      'med-furo',
-      'med-zinc',
-    ],
+    medicineIds: ['med-ors', 'med-met', 'med-aml', 'med-sal', 'med-ator', 'med-furo', 'med-zinc'],
     leadTimeDays: 6,
     reliability: 0.96,
     location: 'Thane Industrial Estate',
@@ -812,7 +797,12 @@ function buildDatasetFromProfiles(
 }
 
 export function buildDemoDataset(referenceDate = '2026-12-06'): SupplyChainDataset {
-  return buildDatasetFromProfiles('Standard Healthcare Network Demo', referenceDate, DEFAULT_PROFILES, 4242);
+  return buildDatasetFromProfiles(
+    'Standard Healthcare Network Demo',
+    referenceDate,
+    DEFAULT_PROFILES,
+    4242
+  );
 }
 
 /**

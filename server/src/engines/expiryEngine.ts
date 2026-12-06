@@ -121,10 +121,7 @@ export function runExpiryEngine(
         }
 
         expectedRemainingAtExpiry = roundTo(Math.max(0, qty - expectedConsumptionBeforeExpiry), 1);
-        potentialWastageQuantity =
-          daysToExpiry <= 90 || dailyDemand === 0
-            ? Math.round(expectedRemainingAtExpiry)
-            : Math.round(expectedRemainingAtExpiry);
+        potentialWastageQuantity = Math.round(expectedRemainingAtExpiry);
       } else {
         expectedRemainingAtExpiry = 0;
         potentialWastageQuantity = 0;
@@ -142,7 +139,11 @@ export function runExpiryEngine(
         if (hasInvalidDate || daysToExpiry < 0) {
           wastageRiskScore = 100;
         } else {
-          const timeUrgency = clamp(Math.round(((60 - Math.min(60, daysToExpiry)) / 60) * 55), 0, 55);
+          const timeUrgency = clamp(
+            Math.round(((60 - Math.min(60, daysToExpiry)) / 60) * 55),
+            0,
+            55
+          );
           const wasteRatio = qty > 0 ? potentialWastageQuantity / qty : 0;
           const wasteSeverity = clamp(Math.round(wasteRatio * 45), 0, 45);
           wastageRiskScore = clamp(timeUrgency + wasteSeverity, 0, 100);

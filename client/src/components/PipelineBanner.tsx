@@ -28,7 +28,8 @@ export function PipelineBanner({
         </p>
         {computationTimeMs !== undefined ? (
           <p className="text-xs text-slate-600">
-            Deterministic pipeline computed in <span className="font-semibold">{computationTimeMs} ms</span>
+            Deterministic pipeline computed in{' '}
+            <span className="font-semibold">{computationTimeMs} ms</span>
           </p>
         ) : null}
       </div>

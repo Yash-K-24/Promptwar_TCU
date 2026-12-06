@@ -1,6 +1,10 @@
 import { AlertCircle, Inbox, Loader2, RefreshCw } from 'lucide-react';
 
-export function LoadingState({ message = 'Running deterministic intelligence engines...' }: { message?: string }) {
+export function LoadingState({
+  message = 'Running deterministic intelligence engines...',
+}: {
+  message?: string;
+}) {
   return (
     <div
       role="status"
@@ -13,13 +17,7 @@ export function LoadingState({ message = 'Running deterministic intelligence eng
   );
 }
 
-export function ErrorState({
-  message,
-  onRetry,
-}: {
-  message: string;
-  onRetry?: () => void;
-}) {
+export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div
       role="alert"
@@ -42,13 +40,7 @@ export function ErrorState({
   );
 }
 
-export function EmptyState({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
+export function EmptyState({ title, description }: { title: string; description: string }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/80 p-8 text-center">
       <Inbox className="h-7 w-7 text-slate-500" aria-hidden="true" />

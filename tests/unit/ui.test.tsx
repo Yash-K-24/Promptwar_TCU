@@ -9,7 +9,10 @@ import { DashboardPage } from '../../client/src/pages/DashboardPage.js';
 import { SimulatorPage } from '../../client/src/pages/SimulatorPage.js';
 import { apiClient } from '../../client/src/services/apiClient.js';
 import { buildDemoDataset } from '../../server/src/data/demoDataset.js';
-import { DISRUPTION_SCENARIOS, runWhatIfSimulation } from '../../server/src/engines/simulationEngine.js';
+import {
+  DISRUPTION_SCENARIOS,
+  runWhatIfSimulation,
+} from '../../server/src/engines/simulationEngine.js';
 import { SupplyIntelligenceService } from '../../server/src/services/supplyService.js';
 
 vi.mock('recharts', async () => {
@@ -63,11 +66,15 @@ describe('MediFlow AI UI Components', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/Running deterministic intelligence/i);
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /Executive Command Dashboard/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /Executive Command Dashboard/i })
+      ).toBeInTheDocument();
     });
 
     // Real critical alerts from deterministic engine appear
-    expect(screen.getByRole('heading', { name: /Critical & High Stockout Alerts/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Critical & High Stockout Alerts/i })
+    ).toBeInTheDocument();
     expect(screen.getAllByText(/Amoxicillin 500mg/i).length).toBeGreaterThan(0);
 
     // Filter by facility

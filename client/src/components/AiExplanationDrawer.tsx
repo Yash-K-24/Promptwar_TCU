@@ -66,7 +66,10 @@ export function AiExplanationDrawer({
               Generating explanation from verified supply-chain facts...
             </p>
           ) : error ? (
-            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+            <div
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+            >
               {error}
             </div>
           ) : result ? (
@@ -111,7 +114,9 @@ export function AiExplanationDrawer({
                 <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                   Recommended Action
                 </h4>
-                <p className="mt-1 text-sm font-medium text-slate-900">{result.recommendedNextStep}</p>
+                <p className="mt-1 text-sm font-medium text-slate-900">
+                  {result.recommendedNextStep}
+                </p>
               </div>
 
               <div>

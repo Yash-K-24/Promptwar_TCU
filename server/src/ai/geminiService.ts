@@ -42,7 +42,10 @@ export class GeminiExplanationService {
     const model = process.env.GEMINI_MODEL?.trim() || 'gemini-2.0-flash';
     const timeoutMs = Number(process.env.AI_TIMEOUT_MS ?? 8000);
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), Number.isFinite(timeoutMs) ? timeoutMs : 8000);
+    const timer = setTimeout(
+      () => controller.abort(),
+      Number.isFinite(timeoutMs) ? timeoutMs : 8000
+    );
 
     try {
       const systemInstruction =
